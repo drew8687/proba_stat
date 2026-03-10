@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cahier de Préparation — Statistiques & Probabilités</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1b2a;
+      --navy2: #112240;
+      --blue: #1a4a7a;
+      --accent: #e8a020;
+      --accent2: #f0c040;
+      --teal: #14b8a6;
+      --green: #1d8c4e;
+      --red: #c53030;
+      --text: #e8e4d8;
+      --muted: #a0998a;
+      --card: rgba(255,255,255,0.04);
+      --card-border: rgba(255,255,255,0.08);
+      --mono: 'DM Mono', monospace;
+      --serif: 'Playfair Display', serif;
+      --display: 'Fraunces', serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font-family: var(--display);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.5;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(13,27,42,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .nav-brand {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; top: -20%; right: -10%;
+      width: 70vw; height: 70vw;
+      background: radial-gradient(ellipse at center, rgba(26,74,122,0.35) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block; width: 2.5rem; height: 1px;
+      background: var(--accent);
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-subtitle {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 42ch;
+      margin-bottom: 3rem;
+      font-style: italic;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--navy);
+      font-weight: 500;
+    }
+    .btn-primary:hover {
+      background: var(--accent2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,160,32,0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+    .btn-outline:hover {
+      border-color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+      position: relative; z-index: 1;
+    }
+    .formula-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      padding: 2rem;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--teal);
+      line-height: 2;
+      position: relative;
+      width: min(380px, 90%);
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    .formula-card::before {
+      content: '// formules.js';
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      position: absolute; top: -1.5rem; left: 0;
+    }
+    .formula-card .kw { color: var(--accent); }
+    .formula-card .fn { color: #7dd3fc; }
+    .formula-card .str { color: #86efac; }
+    .formula-card .num { color: #fca5a5; }
+
+    /* ─── PROGRESS BAR ─── */
+    .progress-section {
+      padding: 1.5rem 3rem;
+      background: var(--navy2);
+      border-top: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .progress-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .progress-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .progress-pct {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.75rem;
+    }
+    .skill-row {
+      display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .skill-info {
+      display: flex; justify-content: space-between;
+    }
+    .skill-name {
+      font-family: var(--display);
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--text);
+    }
+    .skill-score {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .bar-track {
+      height: 3px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--accent));
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    main { position: relative; z-index: 1; }
+
+    section {
+      padding: 6rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex; align-items: baseline; gap: 1.5rem;
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .section-num {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    /* ─── PHASES ─── */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .phase-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-top: 3px solid;
+      padding: 1.8rem;
+      border-radius: 2px;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .phase-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .phase-card:nth-child(1) { border-top-color: var(--green); }
+    .phase-card:nth-child(2) { border-top-color: var(--teal); }
+    .phase-card:nth-child(3) { border-top-color: var(--accent); }
+    .phase-card:nth-child(4) { border-top-color: #a78bfa; }
+    .phase-num {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .phase-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .phase-weeks {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .phase-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-style: italic;
+    }
+    .phase-items {
+      list-style: none;
+      margin-top: 1rem;
+    }
+    .phase-items li {
+      font-size: 0.82rem;
+      color: var(--text);
+      padding: 0.25rem 0;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .phase-items li::before {
+      content: '→';
+      position: absolute; left: 0;
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+
+    /* ─── FORMULAS ─── */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+    .formula-block {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 2px;
+      padding: 1.8rem;
+      transition: border-color 0.3s;
+    }
+    .formula-block:hover { border-color: rgba(255,255,255,0.2); }
+    .formula-block-title {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .formula {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--teal);
+      background: rgba(20,184,166,0.06);
+      border: 1px solid rgba(20,184,166,0.15);
+      border-radius: 2px;
+      padding: 0.5rem 0.8rem;
+      margin: 0.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .formula-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ─── LAWS TABLE ─── */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--card-border);
+      border-radius: 2px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    thead {
+      background: rgba(26,74,122,0.5);
+    }
+    th {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 1rem 1.2rem;
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--card-border);
+    }
+    td {
+      padding: 0.85rem 1.2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+    tr:hover td { background: rgba(255,255,255,0.05); }
+    .law-name { font-weight: 600; color: var(--text); font-family: var(--serif); }
+    .law-formula { font-family: var(--mono); font-size: 0.78rem; color: var(--teal); }
+    .law-ev { font-family: var(--mono); color: var(--accent); }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+    }
+    .badge-disc { background: rgba(20,184,166,0.15); color: var(--teal); }
+    .badge-cont { background: rgba(167,139,250,0.15); color: #a78bfa; }
+
+    /* ─── WEEK SCHEDULE ─── */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.75rem;
+    }
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 2px;
+      padding: 1.2rem;
+      text-align: center;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .day-card:hover, .day-card.active {
+      background: rgba(26,74,122,0.4);
+      border-color: var(--teal);
+    }
+    .day-name {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .day-task {
+      font-family: var(--display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .day-detail {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.4;
+    }
+    .day-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+
+    /* ─── CHECKLIST ─── */
+    .checklist-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+    .checklist-group {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 2px;
+      padding: 1.5rem;
+    }
+    .checklist-group-title {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item.done { opacity: 0.4; }
+    .checkbox {
+      width: 16px; height: 16px; flex-shrink: 0;
+      border: 1.5px solid var(--card-border);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 3px;
+      transition: all 0.2s;
+      background: transparent;
+    }
+    .check-item.done .checkbox {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+    .checkbox svg { display: none; }
+    .check-item.done .checkbox svg { display: block; }
+    .check-label {
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+    .check-item.done .check-label { text-decoration: line-through; color: var(--muted); }
+
+    /* ─── PROGRESS TRACKER ─── */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .tracker-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 2px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+    }
+    .tracker-card:hover { border-color: rgba(255,255,255,0.15); }
+    .tracker-topic {
+      font-family: var(--display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    .stars {
+      display: flex; gap: 0.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .star {
+      width: 20px; height: 20px;
+      cursor: pointer;
+      transition: transform 0.15s;
+      font-size: 1rem;
+    }
+    .star:hover { transform: scale(1.3); }
+    .tracker-level {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    /* ─── METHODS ─── */
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .method-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 2px;
+      padding: 2rem;
+    }
+    .method-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .method-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .method-steps {
+      list-style: none;
+      counter-reset: step;
+    }
+    .method-steps li {
+      counter-increment: step;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 0.4rem 0;
+      padding-left: 1.8rem;
+      position: relative;
+      line-height: 1.5;
+    }
+    .method-steps li::before {
+      content: counter(step);
+      position: absolute; left: 0;
+      width: 1.2rem; height: 1.2rem;
+      background: rgba(232,160,32,0.2);
+      color: var(--accent);
+      border-radius: 50%;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      display: flex; align-items: center; justify-content: center;
+      top: 0.45rem;
+    }
+
+    /* ─── MOTIVATION ─── */
+    .motivation-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .quote-block {
+      padding: 2.5rem;
+      background: linear-gradient(135deg, rgba(26,74,122,0.4), rgba(13,27,42,0.8));
+      border-left: 4px solid var(--accent);
+      border-radius: 2px;
+    }
+    .quote-text {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+    }
+    .quote-author {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .why-form {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .why-input {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 2px;
+      padding: 1rem 1.2rem;
+      font-family: var(--display);
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+    .why-input::placeholder { color: var(--muted); font-style: italic; }
+    .why-input:focus { border-color: var(--teal); }
+    .why-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 3rem;
+      text-align: center;
+      border-top: 1px solid var(--card-border);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    footer span { color: var(--accent); }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── NOTIFICATION ─── */
+    .toast {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: var(--navy2);
+      border: 1px solid var(--teal);
+      border-radius: 2px;
+      padding: 0.9rem 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--teal);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+      .hero-visual { display: none; }
+      .phases-grid { grid-template-columns: repeat(2, 1fr); }
+      .methods-grid { grid-template-columns: repeat(2, 1fr); }
+      .motivation-wrap { grid-template-columns: 1fr; }
+      .week-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .progress-section { padding: 1.5rem; }
+      .hero { padding: 6rem 1.5rem 3rem; }
+      .phases-grid { grid-template-columns: 1fr; }
+      .methods-grid { grid-template-columns: 1fr; }
+      .week-grid { grid-template-columns: repeat(2, 1fr); }
+      .tracker-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-brand">Stats &amp; Probas · Prép. Concours</div>
+  <ul class="nav-links">
+    <li><a href="#phases">Plan</a></li>
+    <li><a href="#formulas">Formules</a></li>
+    <li><a href="#laws">Lois</a></li>
+    <li><a href="#schedule">Programme</a></li>
+    <li><a href="#tracker">Suivi</a></li>
+    <li><a href="#methods">Méthodes</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Cahier de Préparation — 2024–2025</p>
+    <h1 class="hero-title">
+      Statistiques<br/>&amp; <em>Probabilités</em>
+    </h1>
+    <p class="hero-subtitle">
+      Un plan de préparation complet et interactif pour maîtriser les statistiques, les probabilités et viser les grandes écoles.
+    </p>
+    <div class="hero-cta">
+      <a href="#phases" class="btn btn-primary">Commencer le plan →</a>
+      <a href="#tracker" class="btn btn-outline">Mon suivi de progression</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="formula-card">
+      <span class="kw">const</span> <span class="fn">TCL</span> = (n) =&gt; {<br/>
+      &nbsp;&nbsp;<span class="kw">if</span> (n &gt;= <span class="num">30</span>) {<br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="str">N(μ, σ²/n)</span><br/>
+      &nbsp;&nbsp;}<br/>
+      }<br/><br/>
+      <span class="fn">P</span>(A|B) = <span class="fn">P</span>(A∩B) / <span class="fn">P</span>(B)<br/>
+      σ² = <span class="fn">E</span>(X²) − [<span class="fn">E</span>(X)]²<br/>
+      X ~ <span class="str">B(n,p)</span> ⟹ <span class="fn">E</span>(X) = <span class="str">np</span>
+    </div>
+  </div>
+</header>
+
+<!-- ── PROGRESS BAR ── -->
+<div class="progress-section" id="progress-section">
+  <div class="progress-header">
+    <span class="progress-label">Progression globale estimée</span>
+    <span class="progress-pct" id="global-pct">0%</span>
+  </div>
+  <div class="skills-grid" id="skills-grid"></div>
+</div>
+
+<main>
+
+<!-- ── SECTION 1 : PHASES ── -->
+<section id="phases">
+  <div class="section-header reveal">
+    <span class="section-num">01 /</span>
+    <h2 class="section-title">Plan de <em>Préparation</em><br/>en 4 Phases</h2>
+  </div>
+  <div class="phases-grid">
+    <div class="phase-card reveal">
+      <div class="phase-num">Phase 01</div>
+      <div class="phase-title">Fondations</div>
+      <div class="phase-weeks">Semaines 1 – 3</div>
+      <div class="phase-desc">Consolider les bases théoriques indispensables avant de progresser.</div>
+      <ul class="phase-items">
+        <li>Statistiques descriptives complètes</li>
+        <li>Probabilités classiques & axiomes</li>
+        <li>Probabilités conditionnelles</li>
+        <li>Théorème de Bayes (applications)</li>
+        <li>Variables aléatoires discrètes</li>
+      </ul>
+    </div>
+    <div class="phase-card reveal">
+      <div class="phase-num">Phase 02</div>
+      <div class="phase-title">Maîtrise des Lois</div>
+      <div class="phase-weeks">Semaines 4 – 7</div>
+      <div class="phase-desc">Comprendre et mémoriser toutes les lois de probabilité essentielles.</div>
+      <ul class="phase-items">
+        <li>Lois discrètes (Binomiale, Poisson…)</li>
+        <li>Lois continues (Normale, Exp…)</li>
+        <li>Espérance, Variance, Écart-type</li>
+        <li>Loi des Grands Nombres</li>
+        <li>Théorème Central Limite</li>
+      </ul>
+    </div>
+    <div class="phase-card reveal">
+      <div class="phase-num">Phase 03</div>
+      <div class="phase-title">Inférence Statistique</div>
+      <div class="phase-weeks">Semaines 8 – 11</div>
+      <div class="phase-desc">Tests, intervalles, régression — le cœur des sujets de concours.</div>
+      <ul class="phase-items">
+        <li>Intervalles de confiance</li>
+        <li>Tests d'hypothèses (Z, t, χ²)</li>
+        <li>Corrélation & régression linéaire</li>
+        <li>ANOVA & test de Fisher</li>
+        <li>p-valeur & puissance d'un test</li>
+      </ul>
+    </div>
+    <div class="phase-card reveal">
+      <div class="phase-num">Phase 04</div>
+      <div class="phase-title">Performance Concours</div>
+      <div class="phase-weeks">Semaines 12 +</div>
+      <div class="phase-desc">Entraînement intensif sur annales, chronométrage et révisions ciblées.</div>
+      <ul class="phase-items">
+        <li>Annales X, ENS, Centrale, Mines</li>
+        <li>Exercices en conditions réelles</li>
+        <li>Gestion du temps & stratégie</li>
+        <li>Révisions ciblées lacunes</li>
+        <li>Simulations d'épreuves complètes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 2 : FORMULES ── -->
+<section id="formulas" style="background: rgba(255,255,255,0.015); max-width:100%; padding: 6rem 3rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+  <div class="section-header reveal">
+    <span class="section-num">02 /</span>
+    <h2 class="section-title">Formules <em>Essentielles</em></h2>
+  </div>
+  <div class="formula-grid">
+    <div class="formula-block reveal">
+      <div class="formula-block-title">Statistiques Descriptives</div>
+      <div class="formula"><span>x̄ = (1/n) · Σxᵢ</span><span class="formula-label">Moyenne</span></div>
+      <div class="formula"><span>σ² = (1/n)Σxᵢ² − x̄²</span><span class="formula-label">Variance</span></div>
+      <div class="formula"><span>IQR = Q3 − Q1</span><span class="formula-label">Interquartile</span></div>
+      <div class="formula"><span>r = Cov(X,Y) / (σₓσᵧ)</span><span class="formula-label">Corrélation</span></div>
+    </div>
+    <div class="formula-block reveal">
+      <div class="formula-block-title">Probabilités Fondamentales</div>
+      <div class="formula"><span>P(A∪B) = P(A)+P(B)−P(A∩B)</span><span class="formula-label">Union</span></div>
+      <div class="formula"><span>P(A|B) = P(A∩B) / P(B)</span><span class="formula-label">Conditionnelle</span></div>
+      <div class="formula"><span>P(A) = Σ P(A|Bᵢ)·P(Bᵢ)</span><span class="formula-label">Prob. totales</span></div>
+      <div class="formula"><span>P(Bⱼ|A) = P(A|Bⱼ)P(Bⱼ)/P(A)</span><span class="formula-label">Bayes</span></div>
+    </div>
+    <div class="formula-block reveal">
+      <div class="formula-block-title">Variables Aléatoires</div>
+      <div class="formula"><span>E(aX+b) = aE(X)+b</span><span class="formula-label">Linéarité</span></div>
+      <div class="formula"><span>V(X) = E(X²) − [E(X)]²</span><span class="formula-label">Variance</span></div>
+      <div class="formula"><span>V(aX+b) = a²V(X)</span><span class="formula-label">Propriété</span></div>
+      <div class="formula"><span>Cov(X,Y) = E(XY)−E(X)E(Y)</span><span class="formula-label">Covariance</span></div>
+    </div>
+    <div class="formula-block reveal">
+      <div class="formula-block-title">Convergence & Inférence</div>
+      <div class="formula"><span>X̄ₙ →(p) μ  quand n→∞</span><span class="formula-label">LGN</span></div>
+      <div class="formula"><span>√n(X̄−μ)/σ → N(0,1)</span><span class="formula-label">TCL</span></div>
+      <div class="formula"><span>IC₉₅% = [X̄ ± 1.96·σ/√n]</span><span class="formula-label">IC Moyenne</span></div>
+      <div class="formula"><span>P(|X−μ|≥kσ) ≤ 1/k²</span><span class="formula-label">Tchebychev</span></div>
+    </div>
+    <div class="formula-block reveal">
+      <div class="formula-block-title">Lois Discrètes Clés</div>
+      <div class="formula"><span>B(n,p): E=np, V=np(1−p)</span><span class="formula-label">Binomiale</span></div>
+      <div class="formula"><span>P(λ): E=λ, V=λ</span><span class="formula-label">Poisson</span></div>
+      <div class="formula"><span>G(p): E=1/p, V=(1−p)/p²</span><span class="formula-label">Géométrique</span></div>
+      <div class="formula"><span>P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ</span><span class="formula-label">Formule Bin.</span></div>
+    </div>
+    <div class="formula-block reveal">
+      <div class="formula-block-title">Tests d'Hypothèses</div>
+      <div class="formula"><span>Z = (X̄−μ₀) / (σ/√n)</span><span class="formula-label">Test Z</span></div>
+      <div class="formula"><span>t = (X̄−μ₀) / (S/√n)</span><span class="formula-label">Test t</span></div>
+      <div class="formula"><span>χ² = Σ(Oᵢ−Eᵢ)²/Eᵢ</span><span class="formula-label">Chi-deux</span></div>
+      <div class="formula"><span>z_{0.025}=1.96 | z_{0.005}=2.58</span><span class="formula-label">Quantiles N(0,1)</span></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ── SECTION 3 : LOIS ── -->
+<section id="laws">
+  <div class="section-header reveal">
+    <span class="section-num">03 /</span>
+    <h2 class="section-title">Tableau des <em>Lois</em><br/>de Probabilité</h2>
+  </div>
+  <div class="table-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>Loi</th>
+          <th>Type</th>
+          <th>P(X=k) / f(x)</th>
+          <th>E(X)</th>
+          <th>V(X)</th>
+          <th>Quand l'utiliser ?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="law-name">Bernoulli B(p)</td><td><span class="badge badge-disc">Discrète</span></td><td class="law-formula">P(1)=p, P(0)=1−p</td><td class="law-ev">p</td><td class="law-formula">p(1−p)</td><td>1 expérience, 2 issues</td></tr>
+        <tr><td class="law-name">Binomiale B(n,p)</td><td><span class="badge badge-disc">Discrète</span></td><td class="law-formula">C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ</td><td class="law-ev">np</td><td class="law-formula">np(1−p)</td><td>n tirages indép., 2 issues</td></tr>
+        <tr><td class="law-name">Poisson P(λ)</td><td><span class="badge badge-disc">Discrète</span></td><td class="law-formula">e⁻λ·λᵏ/k!</td><td class="law-ev">λ</td><td class="law-formula">λ</td><td>Événements rares, λ = np petit</td></tr>
+        <tr><td class="law-name">Géométrique G(p)</td><td><span class="badge badge-disc">Discrète</span></td><td class="law-formula">(1−p)ᵏ⁻¹·p</td><td class="law-ev">1/p</td><td class="law-formula">(1−p)/p²</td><td>Attendre le 1er succès</td></tr>
+        <tr><td class="law-name">Hypergéométrique</td><td><span class="badge badge-disc">Discrète</span></td><td class="law-formula">C(K,k)·C(N−K,n−k)/C(N,n)</td><td class="law-ev">nK/N</td><td class="law-formula">Voir cours</td><td>Tirage sans remise, population finie</td></tr>
+        <tr><td class="law-name">Uniforme U[a,b]</td><td><span class="badge badge-cont">Continue</span></td><td class="law-formula">1/(b−a)</td><td class="law-ev">(a+b)/2</td><td class="law-formula">(b−a)²/12</td><td>Probabilité égale sur [a,b]</td></tr>
+        <tr><td class="law-name">Exponentielle Exp(λ)</td><td><span class="badge badge-cont">Continue</span></td><td class="law-formula">λ·e⁻λˣ (x≥0)</td><td class="law-ev">1/λ</td><td class="law-formula">1/λ²</td><td>Durée de vie, sans mémoire</td></tr>
+        <tr><td class="law-name">Normale N(μ,σ²)</td><td><span class="badge badge-cont">Continue</span></td><td class="law-formula">(1/σ√2π)·e^{−(x−μ)²/2σ²}</td><td class="law-ev">μ</td><td class="law-formula">σ²</td><td>La plus utilisée — justifiée par TCL</td></tr>
+        <tr><td class="law-name">Student t(n)</td><td><span class="badge badge-cont">Continue</span></td><td class="law-formula">Complexe</td><td class="law-ev">0</td><td class="law-formula">n/(n−2)</td><td>Tests sur petits échantillons n&lt;30</td></tr>
+        <tr><td class="law-name">Chi-deux χ²(n)</td><td><span class="badge badge-cont">Continue</span></td><td class="law-formula">Complexe</td><td class="law-ev">n</td><td class="law-formula">2n</td><td>Tests d'ajustement & indépendance</td></tr>
+        <tr><td class="law-name">Fisher F(p,q)</td><td><span class="badge badge-cont">Continue</span></td><td class="law-formula">Complexe</td><td class="law-ev">q/(q−2)</td><td class="law-formula">Complexe</td><td>Comparaison de variances, ANOVA</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── SECTION 4 : PROGRAMME ── -->
+<section id="schedule" style="background: rgba(255,255,255,0.015); max-width:100%; padding: 6rem 3rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+  <div class="section-header reveal">
+    <span class="section-num">04 /</span>
+    <h2 class="section-title">Programme <em>Semaine</em><br/>Type</h2>
+  </div>
+  <div class="week-grid">
+    <div class="day-card reveal">
+      <div class="day-icon">📖</div>
+      <div class="day-name">Lundi</div>
+      <div class="day-task">Cours & Théorie</div>
+      <div class="day-detail">Lire, comprendre, résumer 1 notion clé en profondeur</div>
+    </div>
+    <div class="day-card reveal">
+      <div class="day-icon">✏️</div>
+      <div class="day-name">Mardi</div>
+      <div class="day-task">Exercices</div>
+      <div class="day-detail">5–10 exercices d'application directe sur la notion vue</div>
+    </div>
+    <div class="day-card reveal">
+      <div class="day-icon">🧠</div>
+      <div class="day-name">Mercredi</div>
+      <div class="day-task">Mémorisation</div>
+      <div class="day-detail">Fiches de formules + flashcards (méthode Anki)</div>
+    </div>
+    <div class="day-card reveal">
+      <div class="day-icon">⚡</div>
+      <div class="day-name">Jeudi</div>
+      <div class="day-task">Exercices +</div>
+      <div class="day-detail">Problèmes combinant 2 notions — difficulté progressive</div>
+    </div>
+    <div class="day-card reveal">
+      <div class="day-icon">🏆</div>
+      <div class="day-name">Vendredi</div>
+      <div class="day-task">Annale</div>
+      <div class="day-detail">Un problème de concours complet en conditions réelles</div>
+    </div>
+    <div class="day-card reveal">
+      <div class="day-icon">🔍</div>
+      <div class="day-name">Samedi</div>
+      <div class="day-task">Révision</div>
+      <div class="day-detail">Corriger les erreurs, identifier et combler les lacunes</div>
+    </div>
+    <div class="day-card reveal">
+      <div class="day-icon">🌿</div>
+      <div class="day-name">Dimanche</div>
+      <div class="day-task">Repos</div>
+      <div class="day-detail">Relecture légère 30 min max — Le repos est essentiel !</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ── SECTION 5 : TRACKER ── -->
+<section id="tracker">
+  <div class="section-header reveal">
+    <span class="section-num">05 /</span>
+    <h2 class="section-title">Mon Suivi de <em>Progression</em></h2>
+  </div>
+  <p style="font-size:0.85rem; color:var(--muted); margin-bottom:2rem; font-style:italic; font-family:var(--mono);">
+    Clique sur les étoiles pour évaluer ta maîtrise (1 = débutant, 5 = expert). Progression sauvegardée localement.
+  </p>
+  <div class="tracker-grid" id="tracker-grid"></div>
+</section>
+
+<!-- ── SECTION 6 : CHECKLIST ── -->
+<section id="checklist" style="background: rgba(255,255,255,0.015); max-width:100%; padding: 6rem 3rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+  <div class="section-header reveal">
+    <span class="section-num">06 /</span>
+    <h2 class="section-title">Checklist de <em>Maîtrise</em></h2>
+  </div>
+  <div class="checklist-container" id="checklist-container"></div>
+  </div>
+</section>
+
+<!-- ── SECTION 7 : MÉTHODES ── -->
+<section id="methods">
+  <div class="section-header reveal">
+    <span class="section-num">07 /</span>
+    <h2 class="section-title">Méthodes de <em>Travail</em><br/>Efficaces</h2>
+  </div>
+  <div class="methods-grid">
+    <div class="method-card reveal">
+      <div class="method-icon">🍅</div>
+      <div class="method-title">Technique Pomodoro</div>
+      <ol class="method-steps">
+        <li>25 min de travail concentré (0 distraction)</li>
+        <li>5 min de pause obligatoire</li>
+        <li>Répéter 4 cycles</li>
+        <li>30 min de pause longue</li>
+        <li>Apps recommandées : Forest, Be Focused</li>
+      </ol>
+    </div>
+    <div class="method-card reveal">
+      <div class="method-icon">📐</div>
+      <div class="method-title">Les 3 Temps — Exercice</div>
+      <ol class="method-steps">
+        <li>COMPRENDRE : Lire 2 fois, reformuler, schématiser</li>
+        <li>CHERCHER : Travailler 20 min SANS regarder la correction</li>
+        <li>CORRIGER : Analyser chaque erreur précisément</li>
+        <li>CONSOLIDER : Refaire l'exercice de mémoire le lendemain</li>
+      </ol>
+    </div>
+    <div class="method-card reveal">
+      <div class="method-icon">🔁</div>
+      <div class="method-title">Répétition Espacée</div>
+      <ol class="method-steps">
+        <li>Jour J : Apprendre la formule / notion</li>
+        <li>Jour J+1 : Revoir sans aide</li>
+        <li>Jour J+7 : Révision rapide (5 min)</li>
+        <li>Jour J+30 : Test final — si OK, passer au suivant</li>
+        <li>Outil recommandé : Anki (flashcards)</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 8 : MOTIVATION ── -->
+<section id="motivation" style="background: rgba(255,255,255,0.015); max-width:100%; padding: 6rem 3rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+  <div class="section-header reveal">
+    <span class="section-num">08 /</span>
+    <h2 class="section-title">Mon <em>Pourquoi</em></h2>
+  </div>
+  <div class="motivation-wrap">
+    <div>
+      <div class="quote-block reveal">
+        <div class="quote-text">"Les mathématiques sont la langue dans laquelle Dieu a écrit l'univers."</div>
+        <div class="quote-author">— Galilée</div>
+      </div>
+      <br/>
+      <div class="quote-block reveal" style="border-left-color: var(--teal);">
+        <div class="quote-text" style="font-size:1.15rem;">"Le succès, c'est tomber sept fois et se relever huit fois."</div>
+        <div class="quote-author">— Proverbe japonais</div>
+      </div>
+    </div>
+    <div class="why-form reveal">
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem; font-style:italic; font-family:var(--display);">Note ici tes raisons profondes. Ces mots nourriront ta discipline dans les moments difficiles.</p>
+      <div>
+        <div class="why-label">Je veux maîtriser les stats & probas parce que :</div>
+        <textarea class="why-input" rows="2" placeholder="Ma raison principale..."></textarea>
+      </div>
+      <div>
+        <div class="why-label">Mon objectif de concours :</div>
+        <textarea class="why-input" rows="1" placeholder="École ou concours visé..."></textarea>
+      </div>
+      <div>
+        <div class="why-label">Cette réussite va changer ma vie parce que :</div>
+        <textarea class="why-input" rows="2" placeholder="Impact sur mon avenir..."></textarea>
+      </div>
+      <div>
+        <div class="why-label">La personne que je veux devenir :</div>
+        <textarea class="why-input" rows="2" placeholder="Vision de moi-même..."></textarea>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Cahier de Préparation — Statistiques &amp; Probabilités &nbsp;·&nbsp;
+  <span>Lycée Collège Mouad Ibn Jabal · Salé</span> &nbsp;·&nbsp;
+  2024–2025
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ─── DATA ───────────────────────────────────────────────────────
+  const SKILLS = [
+    { name: "Statistiques descriptives", key: "stat-desc" },
+    { name: "Représentations graphiques", key: "graphs" },
+    { name: "Probabilités classiques", key: "prob-classic" },
+    { name: "Probabilités conditionnelles", key: "prob-cond" },
+    { name: "Théorème de Bayes", key: "bayes" },
+    { name: "Loi Binomiale", key: "binom" },
+    { name: "Loi de Poisson", key: "poisson" },
+    { name: "Loi Normale", key: "normale" },
+    { name: "TCL & LGN", key: "tcl" },
+    { name: "Intervalles de confiance", key: "ic" },
+    { name: "Tests d'hypothèses", key: "tests" },
+    { name: "Régression linéaire", key: "regression" },
+    { name: "Variables aléatoires", key: "va" },
+    { name: "Chi-deux & ANOVA", key: "chi2" },
+  ];
+
+  const TOPICS = [
+    { key: "stat-desc", label: "Statistiques descriptives" },
+    { key: "graphs", label: "Représentations graphiques" },
+    { key: "prob-classic", label: "Probabilités classiques" },
+    { key: "prob-cond", label: "Conditionnelles" },
+    { key: "bayes", label: "Théorème de Bayes" },
+    { key: "binom", label: "Loi Binomiale" },
+    { key: "poisson", label: "Loi de Poisson" },
+    { key: "normale", label: "Loi Normale" },
+    { key: "exp", label: "Loi Exponentielle" },
+    { key: "student", label: "Loi de Student" },
+    { key: "chi2", label: "Loi du Chi-deux" },
+    { key: "tcl", label: "Théorème Central Limite" },
+    { key: "lgn", label: "Loi des Grands Nombres" },
+    { key: "ic-moy", label: "IC pour une moyenne" },
+    { key: "ic-prop", label: "IC pour une proportion" },
+    { key: "test-z", label: "Test Z" },
+    { key: "test-t", label: "Test t de Student" },
+    { key: "test-chi", label: "Test Chi-deux" },
+    { key: "regression", label: "Régression linéaire" },
+    { key: "anova", label: "ANOVA / Fisher" },
+  ];
+
+  const CHECKLIST_GROUPS = [
+    {
+      title: "Phase 1 — Fondations",
+      items: [
+        { key: "c1", label: "Je sais calculer moyenne, médiane, mode, variance, écart-type" },
+        { key: "c2", label: "Je maîtrise quartiles, boîtes à moustaches, histogrammes" },
+        { key: "c3", label: "Je connais et applique les axiomes de Kolmogorov" },
+        { key: "c4", label: "Je calcule des probabilités conditionnelles (arbres, tableaux)" },
+        { key: "c5", label: "Je maîtrise le théorème de Bayes avec la formule complète" },
+      ]
+    },
+    {
+      title: "Phase 2 — Lois de Probabilité",
+      items: [
+        { key: "c6", label: "Je reconnais quand utiliser la loi Binomiale" },
+        { key: "c7", label: "Je reconnais quand utiliser la loi de Poisson" },
+        { key: "c8", label: "Je connais E(X) et V(X) de toutes les lois discrètes" },
+        { key: "c9", label: "Je sais utiliser la table de la loi Normale centrée réduite" },
+        { key: "c10", label: "Je comprends le Théorème Central Limite et ses applications" },
+      ]
+    },
+    {
+      title: "Phase 3 — Inférence",
+      items: [
+        { key: "c11", label: "Je construis un IC à 95% et 99% pour une moyenne" },
+        { key: "c12", label: "Je construis un IC pour une proportion" },
+        { key: "c13", label: "Je pose H₀ et H₁ correctement selon le contexte" },
+        { key: "c14", label: "Je choisis la bonne statistique de test (Z, t, χ²)" },
+        { key: "c15", label: "Je calcule et interprète une p-valeur" },
+      ]
+    },
+    {
+      title: "Phase 4 — Performance",
+      items: [
+        { key: "c16", label: "J'ai résolu au moins 5 annales de concours (X, Centrale, Mines)" },
+        { key: "c17", label: "Je gère le temps efficacement sur un problème de 4h" },
+        { key: "c18", label: "Je maîtrise la régression linéaire et le test d'ajustement" },
+        { key: "c19", label: "Je sais faire une ANOVA à un facteur" },
+        { key: "c20", label: "Je peux résoudre un problème de stat complet en < 2h" },
+      ]
+    }
+  ];
+
+  // ─── STORAGE ────────────────────────────────────────────────────
+  function load(key, def) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; }
+    catch { return def; }
+  }
+  function save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  }
+
+  // ─── TOAST ──────────────────────────────────────────────────────
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  // ─── SKILLS PROGRESS BAR ────────────────────────────────────────
+  function renderProgressBars() {
+    const grid = document.getElementById('skills-grid');
+    const ratings = load('tracker-ratings', {});
+    grid.innerHTML = '';
+    let total = 0;
+    SKILLS.forEach(s => {
+      const v = ratings[s.key] || 0;
+      total += v;
+      const row = document.createElement('div');
+      row.className = 'skill-row';
+      row.innerHTML = `
+        <div class="skill-info">
+          <span class="skill-name">${s.name}</span>
+          <span class="skill-score">${v}/5</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" data-width="${v * 20}"></div>
+        </div>`;
+      grid.appendChild(row);
+    });
+    const pct = Math.round(total / (SKILLS.length * 5) * 100);
+    document.getElementById('global-pct').textContent = pct + '%';
+    setTimeout(() => {
+      document.querySelectorAll('.bar-fill').forEach(b => {
+        b.style.width = b.dataset.width + '%';
+      });
+    }, 300);
+  }
+
+  // ─── TRACKER ────────────────────────────────────────────────────
+  function renderTracker() {
+    const grid = document.getElementById('tracker-grid');
+    const ratings = load('tracker-ratings', {});
+    grid.innerHTML = '';
+    const labels = ['', 'Notions de base', 'En cours', 'Bien compris', 'Maîtrisé', 'Expert'];
+    TOPICS.forEach(topic => {
+      const current = ratings[topic.key] || 0;
+      const card = document.createElement('div');
+      card.className = 'tracker-card reveal';
+      card.innerHTML = `
+        <div class="tracker-topic">${topic.label}</div>
+        <div class="stars" data-key="${topic.key}">
+          ${[1,2,3,4,5].map(n => `<span class="star" data-val="${n}">${n <= current ? '★' : '☆'}</span>`).join('')}
+        </div>
+        <div class="tracker-level">${labels[current] || 'Non évalué'}</div>`;
+      grid.appendChild(card);
+      card.querySelectorAll('.star').forEach(star => {
+        star.addEventListener('click', () => {
+          const val = parseInt(star.dataset.val);
+          ratings[topic.key] = val;
+          save('tracker-ratings', ratings);
+          renderTracker();
+          renderProgressBars();
+          showToast(`${topic.label} : ${labels[val]}`);
+        });
+      });
+    });
+  }
+
+  // ─── CHECKLIST ──────────────────────────────────────────────────
+  function renderChecklist() {
+    const container = document.getElementById('checklist-container');
+    const checks = load('checklist-state', {});
+    container.innerHTML = '';
+    CHECKLIST_GROUPS.forEach(group => {
+      const div = document.createElement('div');
+      div.className = 'checklist-group reveal';
+      div.innerHTML = `<div class="checklist-group-title">${group.title}</div>`;
+      group.items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'check-item' + (checks[item.key] ? ' done' : '');
+        row.innerHTML = `
+          <div class="checkbox">
+            <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+              <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="check-label">${item.label}</span>`;
+        row.addEventListener('click', () => {
+          checks[item.key] = !checks[item.key];
+          save('checklist-state', checks);
+          renderChecklist();
+          if (checks[item.key]) showToast('✓ Compétence validée !');
+        });
+        div.appendChild(row);
+      });
+      container.appendChild(div);
+    });
+  }
+
+  // ─── SCROLL REVEAL ──────────────────────────────────────────────
+  function setupReveal() {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  }
+
+  // ─── INIT ───────────────────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    renderProgressBars();
+    renderTracker();
+    renderChecklist();
+    setupReveal();
+    setTimeout(setupReveal, 500);
+  });
+</script>
+</body>
+</html>
